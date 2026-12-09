@@ -1,6 +1,6 @@
 # PostgreSQL Setup
 
-Configure Prisma with PostgreSQL.
+Configure **Prisma ORM 7** with PostgreSQL. For an existing Prisma 6 app, keep its configuration and use the [Prisma 6 docs](https://www.prisma.io/docs/orm/v6); the configuration and adapter examples below are for 7.
 
 ## Prerequisites
 
@@ -27,6 +27,7 @@ generator client {
 In `prisma.config.ts`:
 
 ```typescript
+import 'dotenv/config'
 import { defineConfig, env } from 'prisma/config'
 
 export default defineConfig({
@@ -64,7 +65,7 @@ Use a driver adapter for the standard SQL workflow.
 
 1. Install adapter and driver:
    ```bash
-   npm install @prisma/adapter-pg pg
+   npm install @prisma/adapter-pg@7 pg
    ```
 
 2. Instantiate Prisma Client with the adapter:
@@ -83,6 +84,7 @@ Use a driver adapter for the standard SQL workflow.
 - Check host and port
 - Check firewall settings
 - Ensure database is running
+- If `DATABASE_URL` is unset or still the `prisma init` placeholder (`postgresql://user:password@localhost:5432/mydb`), there is no database yet: follow [No working database](../SKILL.md#no-working-database)
 
 ### "Authentication failed"
 - Check user/password
@@ -90,3 +92,7 @@ Use a driver adapter for the standard SQL workflow.
 
 ### "Schema does not exist"
 - Ensure `?schema=public` (or your schema) is in the URL
+
+## References
+
+- [Prisma 7 PostgreSQL documentation](https://www.prisma.io/docs/orm/v7/core-concepts/supported-databases/postgresql)
