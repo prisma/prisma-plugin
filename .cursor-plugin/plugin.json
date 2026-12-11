@@ -1,6 +1,6 @@
 {
   "name": "prisma",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Curated Prisma skills for ORM, Prisma Client, Prisma Postgres, Prisma Compute deployments, driver adapters, migrations, upgrades, and database workflows, plus official Prisma MCP integration.",
   "author": {
     "name": "Prisma",
